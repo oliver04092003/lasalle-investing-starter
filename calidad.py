@@ -8,7 +8,7 @@ Cada control tiene una acción:
 from collections import defaultdict
 from datetime import date
 
-SALTO_MAXIMO = 0.40      # un cambio de más del 40 % en un día es sospechoso
+SALTO_MAXIMO = 0.25      # un cambio de más del 25 % en un día se marca para revisarlo
 AUSENCIAS_MAXIMAS = 0.10  # si a una empresa le falta más del 10 % de los días, se detiene
 
 

@@ -54,6 +54,8 @@ def run():
             item = row.asDict()
             item["snapshot_date"] = item["snapshot_date"].isoformat()
             output.append(item)
+        # Copia en CSV de los precios limpios, para poder abrirlos sin Spark.
+        write_csv(ROOT / "lake/clean/prices.csv", sorted(rows, key=lambda row: (row["ticker"], row["date"])))
         write_csv(ROOT / "lake/curated/features.csv", output)
         save_json(ROOT / "reports/quality.json", {"engine": "pyspark", "generated_at": utc_now(),
                   "read": received, "rejected_null_close": nulls, "clean": count,

@@ -8,7 +8,7 @@ La fuente que uso ahora es Yahoo Finance, porque es la que trae el proyecto base
 |---|---|---|---|
 | Tipo de dato | Precios diarios | Precios diarios | Cuentas oficiales de las empresas |
 | Qué he probado | Las 10 empresas del proyecto | IBM | Beneficio neto de Apple |
-| Histórico visto | 142 días por empresa | Últimos 100 días (versión "compact") | Desde el año fiscal 2007 |
+| Histórico visto | 179 días por empresa | Últimos 100 días (versión "compact") | Desde el año fiscal 2007 |
 | Frecuencia | Diaria | Diaria | Trimestral y anual |
 | Clave | No | Sí, gratuita | No |
 | Límite | No publicado, no es una API oficial | 25 consultas al día en el plan gratuito | 10 consultas por segundo |

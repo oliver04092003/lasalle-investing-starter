@@ -1,6 +1,6 @@
 {
   "engine": "pyspark",
-  "generated_at": "2026-12-16T16:46:44.406607+00:00",
+  "generated_at": "2026-12-16T16:51:15.146939+00:00",
   "read": 1790,
   "rejected_null_close": 0,
   "clean": 1790,
@@ -10,5 +10,16 @@
   "parquet_reread": 1790,
   "rejected_weekend": 0,
   "missing_sessions": {},
-  "price_jumps": []
+  "price_jumps": [
+    {
+      "ticker": "NVDA",
+      "date": "2026-11-23",
+      "cambio": 0.3148
+    },
+    {
+      "ticker": "PLTR",
+      "date": "2026-08-04",
+      "cambio": 0.2945
+    }
+  ]
 }

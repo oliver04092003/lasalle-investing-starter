@@ -1,161 +1,166 @@
-# LaSalle Investing · repositorio de partida
+# Proyecto 1 · Market Data Lake
 
-Base común de los proyectos del curso: **datos ya descargados, ETL de referencia, selección Top 3 y API funcional**. Se mantiene el mismo código de selección inicial para todos. Cambiar la estrategia es opcional.
+**Oliver Palma Jumbo** · LaSalle Investing · RA1
 
-La plataforma del campeonato la mantiene el profesor. Quien quiera colaborar puede proponer mejoras mediante issues y pull requests en [el repositorio de la plataforma](https://github.com/ericbellet/proyecto_lasalle_2026_2027). Esa colaboración es voluntaria.
+El proyecto descarga precios de bolsa, los limpia con PySpark y publica en una API las 3 mejores acciones para cada plazo: una semana (1W), un mes (1M) y tres meses (3M).
 
-## 1. Crea tu repositorio en GitHub
+Parte del [repositorio base del profesor](https://github.com/ericbellet/lasalle-investing-starter). Su guía original está en [docs/GUIA_BASE.md](docs/GUIA_BASE.md).
 
-Un **fork** es tu copia del proyecto del profesor dentro de GitHub. Primero creas esa copia en tu cuenta y después la descargas al ordenador con `git clone`.
+**API pública:** pendiente de publicar
 
-### A. Hacer el fork en tu cuenta
+## Cómo ejecutarlo
 
-1. Abre [GitHub](https://github.com) e inicia sesión con **Sign in**. Si todavía no tienes una cuenta personal, créala antes de continuar.
-2. Abre [ericbellet/lasalle-investing-starter](https://github.com/ericbellet/lasalle-investing-starter). Comprueba el propietario y el nombre para asegurarte de que estás en la base del alumnado.
-3. Busca **Fork** arriba a la derecha, junto a las notificaciones y las estrellas. Pulsa el botón. Si aparece un menú, elige **Create a new fork**.
-
-![Botón Fork señalado en el repositorio real de partida](docs/github-fork.png)
-
-4. En el formulario, elige estos valores:
-
-| Campo | Qué debes poner |
-|---|---|
-| **Owner** | Tu usuario personal de GitHub |
-| **Repository name** | `lasalle-investing-starter`; conserva el nombre para seguir los comandos del curso |
-| **Description** | Opcional; puedes mantener la que aparece |
-| **Copy the main branch only** | Mantén la casilla marcada para copiar la rama de trabajo inicial |
-
-5. Pulsa el botón verde **Create fork**, al final del formulario. Espera a que GitHub abra tu nuevo repositorio.
-6. Comprueba que el propietario que aparece arriba es **tu usuario**. Debajo del nombre verás **forked from ericbellet/lasalle-investing-starter**: esa referencia confirma el origen de la copia.
-
-**Resultado:** ya tienes tu repositorio en GitHub. Todavía no has descargado sus archivos al ordenador. Si GitHub indica que ya tienes un fork, abre esa copia desde tu cuenta y continúa con el apartado B.
-
-### B. Descargar tu fork al ordenador
-
-1. Entra en tu fork y pulsa **Code → Local → HTTPS**.
-2. Copia la URL completa con el botón de copiar. Comprueba que el propietario de la URL es tu usuario.
-3. Abre una terminal en la carpeta donde quieras guardar el trabajo. Escribe `git clone`, deja un espacio, pega la URL copiada y pulsa Intro. No escribas literalmente `TU_USUARIO`.
-4. Espera a que termine la descarga. Aparecerá la carpeta `lasalle-investing-starter`.
-5. Entra en ella y comprueba la conexión con GitHub:
+Hace falta tener Git, [uv](https://docs.astral.sh/uv/) y Docker Desktop abierto.
 
 ```bash
+git clone https://github.com/oliver04092003/lasalle-investing-starter.git
 cd lasalle-investing-starter
-git remote -v
-```
-
-Las líneas de `origin` deben apuntar a tu fork, con tu usuario como propietario. Al terminar debes tener **el fork en GitHub y la carpeta del proyecto en tu ordenador**.
-
-### C. Instalar las dependencias
-
-Desde esa misma carpeta, ejecuta:
-
-```bash
 uv sync --locked --python 3.11
-```
-
-Referencia: [documentación oficial de GitHub sobre forks](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo).
-
-## 2. Arranca la API con los datos incluidos
-
-```bash
-uv run uvicorn app:app --reload
-```
-
-Abre [las selecciones](http://127.0.0.1:8000/api/predictions), [el estado](http://127.0.0.1:8000/api/health) o [Swagger](http://127.0.0.1:8000/docs). La respuesta inicial ya contiene nueve selecciones: tres de `1W`, tres de `1M` y tres de `3M`. El nombre inicial es un ejemplo.
-
-## 3. Configura tu nombre, acciones y fondos
-
-Edita `config.toml`: escribe el nombre con el que te ha registrado el profesor y tu lista de tickers. **Puedes elegir acciones de cualquier país, fondos de inversión y ETF.** El snapshot inicial no limita tu universo. Comprueba el identificador, moneda e histórico de cada instrumento y que la plataforma pueda recuperar su cotización o valor liquidativo al resolver las selecciones. Necesitas al menos tres instrumentos distintos con datos suficientes.
-
-Con el universo inicial puedes publicar de inmediato:
-
-```bash
-uv run python publish.py
-```
-
-Recarga `/api/predictions`: debe aparecer tu nombre. Dos consultas conservan la misma fecha y resultado. Para detener el servidor utiliza `Ctrl+C`.
-
-Si añades una acción sin datos, el publicador lo indica y conserva la última salida correcta. Descargar nuevas acciones requiere actualizar la entrada como explica el apartado 7.
-
-## 4. Localiza los datos raw y el Data Lake
-
-**Raw es la respuesta original del proveedor, guardada antes de limpiar o transformar.** En esta base está en `lake/raw/yahoo/<descarga>/`. Cada JSON contiene la respuesta literal de una empresa; `manifest.json` guarda URL, fecha de descarga y huella SHA-256.
-
-```text
-lake/
-  raw/yahoo/<descarga>/<TICKER>.json
-  raw/yahoo/<descarga>/manifest.json
-  clean/prices.csv
-  curated/features.csv
-artifacts/predictions.json
-reports/quality.json
-reports/selection.json
-```
-
-El snapshot incluido contiene **1.420 cierres diarios reales de diez empresas, del 1 de abril al 22 de octubre de 2026**. Su procedencia está en [DATOS.md](DATOS.md). Es una copia fija: no se actualiza por consultar la API. Comprueba su fecha antes de utilizarla en un ciclo nuevo.
-
-No cambies los originales para arreglar datos. Corrige la transformación y escribe en clean o curated. Una nueva descarga crea otra carpeta raw. El cargador comprueba las huellas para detectar cambios accidentales.
-
-## 5. Ejecuta el ETL con PySpark
-
-Necesitas Docker en funcionamiento. Desde la raíz de tu copia:
-
-```bash
 docker compose run --rm etl
 uv run python publish.py
+uv run uvicorn app:app
 ```
 
-La primera ejecución descarga la imagen de Spark. El contenedor procesa los originales incluidos, guarda Parquet en `lake/clean/prices/` y `lake/curated/features/`, relee los precios y actualiza el informe de calidad. También exporta `lake/curated/features.csv`, que utiliza el publicador.
+La respuesta está en http://127.0.0.1:8000/api/predictions
 
-Inspecciona `reports/quality.json`: el snapshot inicial debe producir 1.420 precios, diez empresas y la misma cantidad al releer Parquet. Los ficheros Parquet generados están excluidos de Git; conserva evidencias y las instrucciones para reproducirlos.
-
-El fichero `prepare.py` es el preparador Python del snapshot de referencia. RA1 trabaja con `etl_spark.py`; no basta con ejecutar únicamente el preparador.
-
-## 6. Mantén la selección común o cámbiala
-
-`strategy.py` contiene la función común `score(row, horizon)`. Puedes dejarla como viene. El resto del trabajo se centra en datos, calidad, organización y reproducción.
-
-Si quieres otro criterio para el Top 3, modifica esa función, documenta el cambio y ejecuta `uv run python publish.py`. El publicador aplica la regla al universo configurado y toma las tres primeras acciones de cada horizonte. No cambies el contrato HTTP.
-
-Los candidatos completos se guardan en `reports/selection.json`. Un score ordena empresas y no debe presentarse como una probabilidad.
-
-## 7. Actualizar o ampliar datos
-
-El arranque no necesita ninguna descarga. Para actualizar la muestra con el adaptador incluido, configura primero los tickers y elige un rango con al menos 61 sesiones válidas por empresa:
+No hace falta descargar nada: los precios ya están en el repositorio. Para traer precios nuevos, antes del ETL:
 
 ```bash
-uv run python download.py --start 2026-04-01 --end 2026-10-22
-docker compose run --rm etl
-uv run python publish.py
+uv run python download.py --start 2026-04-01 --end 2026-12-15
 ```
 
-Adapta las fechas al periodo que necesites. Este adaptador utiliza un acceso web de Yahoo Finance que puede cambiar; no es una API oficial garantizada. Investiga otras fuentes y sustituye el adaptador si ofrecen mejor cobertura, histórico, documentación o condiciones para tu caso. Conserva siempre las respuestas raw y su procedencia.
+## Recorrido de los datos
 
-## 8. Opciones de almacenamiento
+1. `download.py` guarda la respuesta de Yahoo Finance sin tocarla en `lake/raw`.
+2. `etl_spark.py` la lee, pasa los controles de calidad y guarda las tablas en `lake/clean` y `lake/curated`.
+3. `publish.py` ordena las acciones y guarda las 9 selecciones en `artifacts/predictions.json`.
+4. `app.py` muestra ese fichero. No calcula nada, así que dos consultas seguidas dan lo mismo.
 
-**Puedes completar todos los requisitos obligatorios de RA1 con los ficheros en local. Se concederán puntos extra si guardas los datos en AWS S3, Azure Data Lake o un servicio similar** y demuestras escritura, lectura desde el ETL y recuperación. También puedes investigar Cloudflare R2 y Supabase Storage. Distingue cuota gratuita mensual de créditos temporales o de estudiante y revisa las condiciones de tu cuenta.
+## Acciones elegidas
 
-Un bucket es un contenedor de ficheros. Puedes conservar prefijos `raw/`, `clean/` y `curated/`. Supabase Storage guarda ficheros; las tablas PostgreSQL corresponden al warehouse de RA2. No subas credenciales a GitHub.
+Las 10 cotizan en Estados Unidos, en dólares. Así comparten los mismos días de bolsa.
 
-## 9. Comprueba y publica
+| Código | Empresa o fondo | Sector |
+|---|---|---|
+| APLD | Applied Digital | Centros de datos |
+| AAOI | Applied Optoelectronics | Componentes ópticos |
+| NVTS | Navitas Semiconductor | Semiconductores |
+| NVDA | Nvidia | Semiconductores |
+| ASML | ASML | Maquinaria para chips |
+| PLTR | Palantir | Software |
+| BABA | Alibaba | Comercio electrónico |
+| LNG | Cheniere Energy | Gas natural |
+| LMT | Lockheed Martin | Defensa |
+| UCO | ProShares Ultra Bloomberg Crude Oil | ETF de petróleo con apalancamiento 2x |
 
-```bash
-uv run pytest -q
-```
+Tres que quería poner y no han podido entrar:
 
-El repositorio incluye comprobaciones de universo configurable, fallos que conservan el artefacto, integridad raw y estabilidad de la API. GitHub Actions ejecuta las pruebas al subir cambios.
+- **OCI:** dejó de cotizar en Ámsterdam a finales de noviembre de 2026.
+- **Anthropic (ANT):** salió a bolsa el 19 de noviembre de 2026 y hacen falta al menos 61 días de precios.
+- **WisdomTree WTI 3x (3OIL):** su código empieza por un número y la API solo acepta los que empiezan por letra. Uso UCO en su lugar.
 
-Para construir una imagen de la API, después de publicar tu nombre y resultado:
+## Data Lake
 
-```bash
-docker build -t mi-api-inversion .
-docker run --rm -p 8000:8000 mi-api-inversion
-```
+Los datos se guardan en local, dentro del proyecto.
 
-Elige un alojamiento que sirva esa API por HTTPS y conserva el artefacto después de reiniciar. No se incluye un despliegue automático ni se contrata un servicio. La URL pública debe devolver directamente el JSON, sin login ni una página HTML. Entrega al profesor tu nombre y la URL completa de `/api/predictions`.
+| Zona | Ruta | Qué hay |
+|---|---|---|
+| Raw | `lake/raw/yahoo/<descarga>/` | Un JSON original por acción y `manifest.json` |
+| Clean | `lake/clean/prices/` | Precios limpios en Parquet, separados por año y mes |
+| Clean | `lake/clean/prices.csv` | Los mismos precios en CSV |
+| Curated | `lake/curated/features/` | Cálculos por acción en Parquet, separados por fecha de corte |
+| Curated | `lake/curated/features.csv` | Los mismos cálculos en CSV, que lee el publicador |
 
-## Continuidad de los RA
+Hay dos descargas: la inicial del profesor (hasta el 22 de octubre) y la mía (hasta el 15 de diciembre). El ETL usa siempre la última.
 
-- **RA1:** inspeccionar y adaptar el ETL, justificar el lake, aplicar calidad e investigar fuentes. La selección común ya está resuelta; cambiarla es opcional.
-- **RA2:** cargar el warehouse, entrenar y evaluar ML frente a la versión `v1` que hayas conservado.
-- **RA3:** añadir herramientas y agentes, evaluar frente a `v2` y conservar el contrato de la API.
+El manifiesto guarda de dónde viene cada fichero, cuándo se descargó y su huella SHA-256. Si alguien cambia un original, la huella no coincide y el ETL se para.
+
+Separo los precios por año y mes porque así, para leer un mes, Spark no tiene que abrir todo el histórico.
+
+Los Parquet no se suben a GitHub. Si se borran, se recuperan desde raw con `docker compose run --rm etl`.
+
+## Diccionario de datos
+
+**De raw a clean**
+
+| Campo en el JSON | Columna | Cambio |
+|---|---|---|
+| nombre en el manifiesto | `ticker` | Ninguno |
+| `timestamp` | `date` | De segundos a fecha |
+| `indicators.quote.close` | `close` | A número decimal. Si está vacío, se descarta la fila |
+
+**En curated**
+
+| Columna | Qué es |
+|---|---|
+| `snapshot_date` | Último día con precio |
+| `observations` | Días de precios que hay |
+| `return_5`, `return_20`, `return_60` | Cuánto ha subido o bajado en 5, 20 y 60 días de bolsa |
+| `volatility_20` | Cuánto se ha movido el precio en los últimos 20 días |
+
+## Controles de calidad
+
+Están en `calidad.py`, además de los que ya traía el proyecto.
+
+| Control | Qué hace |
+|---|---|
+| Original modificado | Detiene el proceso |
+| Precio cero o negativo | Detiene el proceso |
+| Día duplicado | Detiene el proceso |
+| Fecha futura | Detiene el proceso |
+| Falta más del 10 % de los días | Detiene el proceso |
+| Precio vacío | Descarta la fila y la cuenta |
+| Sábado o domingo | Descarta la fila y la cuenta |
+| Faltan algunos días | Avisa en el informe |
+| Cambio de más del 25 % en un día | Avisa en el informe |
+
+**Resultado** (`reports/quality.json`): 1.790 precios leídos, 0 descartados y 1.790 al volver a leer el Parquet. Son 10 acciones con 179 días cada una.
+
+**Saltos de precio.** Salieron dos avisos. Los revisé con las noticias de esos días y los dos son reales, así que se quedan:
+
+- Nvidia, +31,5 % el 23 de noviembre: volvió su director general, Jensen Huang, después de una caída del 14 % el día anterior de bolsa.
+- Palantir, +29,5 % el 4 de agosto: presentó unos resultados mejores de lo esperado.
+
+**Fallos provocados.** `uv run python probar_calidad.py` estropea una copia de los datos de cuatro formas y comprueba que se detectan. Nunca toca los originales ni lo publicado. El resultado queda en `reports/fallos_calidad.json`.
+
+**Reproceso.** Ejecuté el ETL dos veces con los datos iniciales y las dos dieron 1.420 precios, sin duplicados.
+
+## Selección
+
+Uso la regla común del profesor, sin cambios. A lo que ha subido la acción le resta una parte de lo que se ha movido:
+
+`puntuación = rentabilidad - 0,25 × volatilidad`
+
+Para 1W usa 5 días, para 1M usa 20 y para 3M usa 60.
+
+Con datos hasta el 15 de diciembre de 2026:
+
+| Puesto | 1W | 1M | 3M |
+|---|---|---|---|
+| 1 | PLTR | PLTR | LNG |
+| 2 | ASML | LMT | LMT |
+| 3 | BABA | LNG | PLTR |
+
+**Ejemplo con Palantir.** El cierre del 15 de diciembre en `PLTR.json` es 177,96 dólares. En 20 días ha subido un 10,95 % y su volatilidad es 3,92 %. La puntuación es 0,1095 - 0,25 × 0,0392 = 0,0997, la más alta de las 10. Por eso sale primera en 1M.
+
+Todas las puntuaciones están en `reports/selection.json`.
+
+## Fuentes
+
+Uso Yahoo Finance y la he comparado con Alpha Vantage y SEC EDGAR en [FUENTES.md](FUENTES.md).
+
+## Límites
+
+- Yahoo Finance no es una API oficial y puede dejar de funcionar.
+- Los precios no se actualizan solos.
+- En la última semana han bajado las 10 acciones. La regla elige las que menos han caído, que no es lo mismo que elegir las que van a subir.
+- Hay muchas empresas de tecnología, así que suelen subir y bajar a la vez.
+- UCO multiplica por dos el movimiento diario del petróleo, por eso su precio cambia más.
+
+## Evidencias
+
+Las capturas están en [docs/evidencias](docs/evidencias): fork, API, ETL, fuentes, fallos de calidad y datos actualizados.
+
+## Uso de IA
+
+He usado Claude como ayuda para preparar los controles de calidad, la comparación de fuentes y este README. He ejecutado y comprobado todos los pasos en mi ordenador.
