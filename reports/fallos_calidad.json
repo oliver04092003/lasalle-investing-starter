@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-16T16:37:08.546715+00:00",
+  "originales_sin_cambios": true,
+  "pruebas": [
+    {
+      "prueba": "Raw modificado a mano",
+      "detectado": true,
+      "error": "El raw ha cambiado: copia\\AAPL.json",
+      "ha_escrito_datos": false
+    },
+    {
+      "prueba": "Precio negativo",
+      "detectado": true,
+      "error": "Precio no positivo.",
+      "ha_escrito_datos": false
+    },
+    {
+      "prueba": "Día duplicado",
+      "detectado": true,
+      "error": "Fila duplicada: ('AAPL', '2026-04-16')",
+      "ha_escrito_datos": false
+    },
+    {
+      "prueba": "Faltan muchos días",
+      "detectado": true,
+      "error": "A AAPL le faltan 40 de 142 sesiones.",
+      "ha_escrito_datos": false
+    }
+  ]
+}

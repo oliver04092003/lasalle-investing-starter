@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession, Window, functions as F
 
+from calidad import revisar
 from common import ROOT, save_json, utc_now
 from prepare import read_raw, write_csv
 
@@ -14,6 +15,8 @@ def run():
     if not manifests:
         raise ValueError("Faltan los datos raw incluidos.")
     rows, nulls = read_raw(manifests[-1])
+    received = len(rows) + nulls
+    rows, review = revisar(rows)  # controles propios: ver calidad.py
     spark = (SparkSession.builder.master("local[2]").appName("LaSalle-RA1")
              .config("spark.sql.session.timeZone", "UTC")
              .config("spark.sql.shuffle.partitions", "2").getOrCreate())
@@ -53,9 +56,9 @@ def run():
             output.append(item)
         write_csv(ROOT / "lake/curated/features.csv", output)
         save_json(ROOT / "reports/quality.json", {"engine": "pyspark", "generated_at": utc_now(),
-                  "read": len(rows) + nulls, "rejected_null_close": nulls, "clean": count,
+                  "read": received, "rejected_null_close": nulls, "clean": count,
                   "companies": len(output), "snapshot_date": output[0]["snapshot_date"],
-                  "source_manifest": str(manifests[-1].relative_to(ROOT)), "parquet_reread": count})
+                  "source_manifest": str(manifests[-1].relative_to(ROOT)), "parquet_reread": count, **review})
         print(json.dumps({"engine": "pyspark", "prices": count, "companies": len(output), "parquet_reread": count}))
     finally:
         spark.stop()

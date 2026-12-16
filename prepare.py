@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from statistics import pstdev
 
+from calidad import revisar
 from common import ROOT, finite, save_json, utc_now
 
 
@@ -50,6 +51,8 @@ def read_raw(manifest):
 
 def prepare(manifest, output=ROOT):
     rows, nulls = read_raw(manifest)
+    received = len(rows) + nulls
+    rows, review = revisar(rows)
     grouped = defaultdict(list)
     keys = set()
     for row in rows:
@@ -71,9 +74,9 @@ def prepare(manifest, output=ROOT):
     write_csv(Path(output) / "lake/clean/prices.csv", sorted(rows, key=lambda row: (row["ticker"], row["date"])))
     write_csv(Path(output) / "lake/curated/features.csv", features)
     save_json(Path(output) / "reports/quality.json", {"engine": "python-reference", "generated_at": utc_now(),
-              "read": len(rows) + nulls, "rejected_null_close": nulls, "clean": len(rows), "companies": len(grouped),
+              "read": received, "rejected_null_close": nulls, "clean": len(rows), "companies": len(grouped),
               "source_manifest": str(Path(manifest).relative_to(ROOT)) if Path(manifest).is_relative_to(ROOT) else str(manifest),
-              "snapshot_date": max(row["snapshot_date"] for row in features)})
+              "snapshot_date": max(row["snapshot_date"] for row in features), **review})
     print(f"Preparados {len(rows)} precios y {len(features)} empresas.")
     return features
 
