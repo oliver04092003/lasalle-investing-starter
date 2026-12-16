@@ -6,7 +6,9 @@ El proyecto descarga precios de bolsa, los limpia con PySpark y publica en una A
 
 Parte del [repositorio base del profesor](https://github.com/ericbellet/lasalle-investing-starter). Su guía original está en [docs/GUIA_BASE.md](docs/GUIA_BASE.md).
 
-**API pública:** pendiente de publicar
+**API pública:** https://lasalle-investing-oliver.onrender.com/api/predictions
+
+Está en el plan gratuito de Render. Si lleva un rato sin visitas, tarda un aporximado de un minuto en responder.
 
 ## Cómo ejecutarlo
 
