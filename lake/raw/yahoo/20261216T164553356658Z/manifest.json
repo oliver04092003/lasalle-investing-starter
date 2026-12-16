@@ -1,0 +1,106 @@
+{
+  "source": "Yahoo Finance chart",
+  "files": [
+    {
+      "ticker": "APLD",
+      "file": "APLD.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/APLD?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:53.900632+00:00",
+      "sha256": "c72668f83db825f316141be5b4cc62a5a7ccfb6f045737cff186fd7d76711d36",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "AAOI",
+      "file": "AAOI.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAOI?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:54.143234+00:00",
+      "sha256": "31d0cea7c4bbeedb89df2570808d920b965dd682164e20b502e1905e335e2de9",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "NVTS",
+      "file": "NVTS.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVTS?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:54.443441+00:00",
+      "sha256": "5cf0aa62bad8c100aff3371de785751896c3f38b0c47c4c304e3fa745ed29901",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "BABA",
+      "file": "BABA.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BABA?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:54.695038+00:00",
+      "sha256": "ff6a1b4ea62ed3c18f8a647ced66c237d36dcfebeb2fca3cb9e325f357e893a4",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "LNG",
+      "file": "LNG.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LNG?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:54.997033+00:00",
+      "sha256": "2cd120f362c4b9807a040c4a03df1061a56cee6b69ef98f28922610b5f02f5d3",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "NVDA",
+      "file": "NVDA.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:55.288051+00:00",
+      "sha256": "33410825fd2b80de9f59d239bb9547524fe5859c574099cadc74faccea73fd0f",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "ASML",
+      "file": "ASML.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ASML?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:55.568558+00:00",
+      "sha256": "aa02c103c3cd6a90338c5f3686f4ae0691203b8039455047916781fc129636e1",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "LMT",
+      "file": "LMT.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/LMT?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:55.937121+00:00",
+      "sha256": "160e4064057924dff9764aa2097b6f8e27d35be7546593b0b6bf15b31e8c0213",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "UCO",
+      "file": "UCO.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/UCO?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:56.159216+00:00",
+      "sha256": "b8acbb0e7f8d5cea5fa35b960e5406f936654440f1de76d6d999d8b68b3988df",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    },
+    {
+      "ticker": "PLTR",
+      "file": "PLTR.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PLTR?interval=1d&period1=1775001600&period2=1797379200",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-16T16:45:56.388168+00:00",
+      "sha256": "4945284ef7b6f8f66692f40c8181fe065a48e298e7f5c3694566c79b9a0c6050",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-12-15"
+    }
+  ],
+  "note": "Snapshot de cierres diarios; acceso web no oficial, sujeto a disponibilidad del proveedor."
+}

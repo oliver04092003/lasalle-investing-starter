@@ -1,49 +1,49 @@
 {
   "student": "Oliver Palma Jumbo",
-  "generated_at": "2026-12-16T16:21:49.275635+00:00",
+  "generated_at": "2026-12-16T16:47:47.470627+00:00",
   "predictions": [
     {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "1W",
       "rank": 1
     },
     {
-      "ticker": "TSLA",
+      "ticker": "ASML",
       "horizon": "1W",
       "rank": 2
     },
     {
-      "ticker": "AAPL",
+      "ticker": "BABA",
       "horizon": "1W",
       "rank": 3
     },
     {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "1M",
       "rank": 1
     },
     {
-      "ticker": "MSFT",
+      "ticker": "LMT",
       "horizon": "1M",
       "rank": 2
     },
     {
-      "ticker": "AAPL",
+      "ticker": "LNG",
       "horizon": "1M",
       "rank": 3
     },
     {
-      "ticker": "MSFT",
+      "ticker": "LNG",
       "horizon": "3M",
       "rank": 1
     },
     {
-      "ticker": "TSLA",
+      "ticker": "LMT",
       "horizon": "3M",
       "rank": 2
     },
     {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "3M",
       "rank": 3
     }

@@ -1,170 +1,170 @@
 {
-  "snapshot_date": "2026-10-22",
+  "snapshot_date": "2026-12-15",
   "universe": [
-    "AAPL",
-    "MSFT",
+    "APLD",
+    "AAOI",
+    "NVTS",
+    "BABA",
+    "LNG",
     "NVDA",
-    "META",
-    "GOOGL",
-    "AMZN",
-    "TSLA",
-    "JPM",
-    "V",
-    "NFLX"
+    "ASML",
+    "LMT",
+    "UCO",
+    "PLTR"
   ],
   "candidates": [
     {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "1W",
-      "score": 0.033702966973507206
+      "score": -0.044836228626672206
     },
     {
-      "ticker": "TSLA",
+      "ticker": "ASML",
       "horizon": "1W",
-      "score": 0.027836385157793304
+      "score": -0.052262502138771635
     },
     {
-      "ticker": "AAPL",
+      "ticker": "BABA",
       "horizon": "1W",
-      "score": 0.015557784853088978
+      "score": -0.05285116967043649
     },
     {
-      "ticker": "JPM",
+      "ticker": "LMT",
       "horizon": "1W",
-      "score": 0.000766947698454974
+      "score": -0.059809052744070376
     },
     {
-      "ticker": "AMZN",
+      "ticker": "LNG",
       "horizon": "1W",
-      "score": -0.02220170312678912
+      "score": -0.07061726479470765
+    },
+    {
+      "ticker": "NVTS",
+      "horizon": "1W",
+      "score": -0.07773485774916762
     },
     {
       "ticker": "NVDA",
       "horizon": "1W",
-      "score": -0.02761578062871596
+      "score": -0.10292243467475438
     },
     {
-      "ticker": "MSFT",
+      "ticker": "UCO",
       "horizon": "1W",
-      "score": -0.03762550331134055
+      "score": -0.1134705426531435
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "AAOI",
       "horizon": "1W",
-      "score": -0.07478404437460145
+      "score": -0.1182267014414174
     },
     {
-      "ticker": "NFLX",
+      "ticker": "APLD",
       "horizon": "1W",
-      "score": -0.08191420514826739
+      "score": -0.21855496906161054
     },
     {
-      "ticker": "META",
-      "horizon": "1W",
-      "score": -0.1258203038472341
-    },
-    {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "1M",
-      "score": 0.12319022931976513
+      "score": 0.09973799310298852
     },
     {
-      "ticker": "MSFT",
+      "ticker": "LMT",
       "horizon": "1M",
-      "score": 0.04290229381957974
+      "score": 0.0011761743481237368
     },
     {
-      "ticker": "AAPL",
+      "ticker": "LNG",
       "horizon": "1M",
-      "score": 0.03398646989737705
+      "score": -0.007632419581169784
     },
     {
-      "ticker": "AMZN",
+      "ticker": "BABA",
       "horizon": "1M",
-      "score": -0.0009991469925894865
+      "score": -0.09146364526846665
     },
     {
-      "ticker": "JPM",
+      "ticker": "ASML",
       "horizon": "1M",
-      "score": -0.008209658160852621
+      "score": -0.10477631334041031
     },
     {
-      "ticker": "TSLA",
+      "ticker": "UCO",
       "horizon": "1M",
-      "score": -0.01454911201649677
+      "score": -0.13939426271759095
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "NVTS",
       "horizon": "1M",
-      "score": -0.05618105171107573
+      "score": -0.17219118465829825
     },
     {
       "ticker": "NVDA",
       "horizon": "1M",
-      "score": -0.059587256458956364
+      "score": -0.25744250201734753
     },
     {
-      "ticker": "NFLX",
+      "ticker": "APLD",
       "horizon": "1M",
-      "score": -0.07045507156785932
+      "score": -0.3099382532167053
     },
     {
-      "ticker": "META",
+      "ticker": "AAOI",
       "horizon": "1M",
-      "score": -0.17211128677175183
+      "score": -0.31633204313318936
     },
     {
-      "ticker": "MSFT",
+      "ticker": "LNG",
       "horizon": "3M",
-      "score": 0.33066491372557966
+      "score": 0.10189198747305273
     },
     {
-      "ticker": "TSLA",
+      "ticker": "LMT",
       "horizon": "3M",
-      "score": 0.2499726907283294
+      "score": 0.094687915611622
     },
     {
-      "ticker": "V",
+      "ticker": "PLTR",
       "horizon": "3M",
-      "score": 0.12089996605646584
+      "score": -0.03782648679909091
+    },
+    {
+      "ticker": "UCO",
+      "horizon": "3M",
+      "score": -0.17792311437297328
+    },
+    {
+      "ticker": "ASML",
+      "horizon": "3M",
+      "score": -0.2656752400120031
+    },
+    {
+      "ticker": "BABA",
+      "horizon": "3M",
+      "score": -0.29007401000918936
+    },
+    {
+      "ticker": "NVTS",
+      "horizon": "3M",
+      "score": -0.47056478856352496
     },
     {
       "ticker": "NVDA",
       "horizon": "3M",
-      "score": 0.11232933986240189
+      "score": -0.4966675340540382
     },
     {
-      "ticker": "META",
+      "ticker": "APLD",
       "horizon": "3M",
-      "score": 0.10144154739733112
+      "score": -0.6533256018434079
     },
     {
-      "ticker": "AMZN",
+      "ticker": "AAOI",
       "horizon": "3M",
-      "score": 0.09968983463255712
-    },
-    {
-      "ticker": "AAPL",
-      "horizon": "3M",
-      "score": 0.027028527578308616
-    },
-    {
-      "ticker": "JPM",
-      "horizon": "3M",
-      "score": -0.025944277522281126
-    },
-    {
-      "ticker": "GOOGL",
-      "horizon": "3M",
-      "score": -0.04029014131199043
-    },
-    {
-      "ticker": "NFLX",
-      "horizon": "3M",
-      "score": -0.09470643692856459
+      "score": -0.7268306418806953
     }
   ],
-  "generated_at": "2026-12-16T16:21:49.275635+00:00",
+  "generated_at": "2026-12-16T16:47:47.470627+00:00",
   "strategy_sha256": "9bae5f30ebd0697a7068ba9d80fa4ab9a2d2734396260750c736eed24c80f9e8",
-  "features_sha256": "80afb7ae3242a187530db32f036c343cb3a43c68fbac62cc7821afbe3202f666"
+  "features_sha256": "2cc2cc244f1d8b5e0807d74a140053ff6a31464eaba3897287db4f0dc3abd41f"
 }
